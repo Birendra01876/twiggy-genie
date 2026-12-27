@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 IST = timezone(timedelta(hours=5, minutes=30))
 LOCK = threading.RLock()
-DB = sqlite3.connect(os.getenv("DB", "genie.db"), check_same_thread=False, isolation_level=None)
+DB = sqlite3.connect(os.getenv("DB") or ("/tmp/genie.db" if os.getenv("VERCEL") else "genie.db"), check_same_thread=False, isolation_level=None)
 DB.executescript("""
 CREATE TABLE IF NOT EXISTS users(token TEXT PRIMARY KEY, profile TEXT, cart TEXT DEFAULT '{}');
 CREATE TABLE IF NOT EXISTS confirms(id TEXT PRIMARY KEY, user TEXT, hash TEXT, expires REAL);
@@ -25,7 +25,7 @@ def listify(v):
 def clean(s):  # names are untrusted data; descriptions are never returned at all
     return " ".join(str(s).split())[:60]
 
-def load(folder=os.getenv("DATA", "data")):
+def load(folder=os.getenv("DATA") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")):
     read = lambda f: json.load(open(os.path.join(folder, f), encoding="utf-8"))
     R = {str(pick(r, "id", "restaurant_id")): r for r in read("restaurants.json")}
     D = {str(pick(d, "id", "dish_id", "item_id")): d for d in read("dishes.json")}
