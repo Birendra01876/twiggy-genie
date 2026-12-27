@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 IST = timezone(timedelta(hours=5, minutes=30))
 LOCK = threading.RLock()
-DB = sqlite3.connect(os.getenv("DB") or ("/tmp/genie.db" if os.getenv("VERCEL") else "genie.db"), check_same_thread=False, isolation_level=None)
+DB = sqlite3.connect("/tmp/genie.db" if os.path.isdir("/var/task") else os.getenv("DB", "genie.db"), check_same_thread=False, isolation_level=None)
 DB.executescript("""
 CREATE TABLE IF NOT EXISTS users(token TEXT PRIMARY KEY, profile TEXT, cart TEXT DEFAULT '{}');
 CREATE TABLE IF NOT EXISTS confirms(id TEXT PRIMARY KEY, user TEXT, hash TEXT, expires REAL);
