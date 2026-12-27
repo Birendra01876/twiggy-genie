@@ -213,3 +213,4 @@ class H(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     ThreadingHTTPServer(("0.0.0.0", int(os.getenv("PORT", 8000))), H).serve_forever()
+nhandler = H
