@@ -9,7 +9,7 @@ from app import H
 
 class handler(H):
     def route(self):
-        q = parse_qs(urlsplit(self.path).query)
+        q = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
         if "p" in q:
             self.path = "/" + q["p"][0]
 

@@ -194,7 +194,7 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.end_headers(); self.wfile.write(data)
     def do_GET(self):
-        self.send(200, {"ok": True}) if self.path == "/health" else self.send(405)
+        self.send(200, {"ok": True}) if self.path in ("/", "/health") else self.send(405)
     def do_POST(self):
         try:
             n = int(self.headers.get("Content-Length", 0))
